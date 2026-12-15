@@ -7,6 +7,7 @@ namespace PanzioProject.Models
         public int Id { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue)]
         public int Number { get; set; }
 
         public int Floor { get; set; }

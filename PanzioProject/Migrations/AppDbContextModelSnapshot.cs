@@ -180,7 +180,9 @@ namespace PanzioProject.Migrations
 
                     b.ToTable("RoomType", null, t =>
                         {
-                            t.HasCheckConstraint("CK_RoomType_Name", "\"Capacity\" BETWEEN 1 AND 10");
+                            t.HasCheckConstraint("CK_RoomType_Capacity", "\"Capacity\" BETWEEN 1 AND 10");
+
+                            t.HasCheckConstraint("CK_RoomType_PricePerNight", "\"PricePerNight\" > 0");
                         });
                 });
 

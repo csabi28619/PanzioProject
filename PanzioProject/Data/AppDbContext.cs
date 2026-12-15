@@ -23,7 +23,13 @@ namespace PanzioProject.Data
             {
                 entity.ToTable("RoomType", table =>
                 {
-                    table.HasCheckConstraint("CK_RoomType_Name", "\"Capacity\" BETWEEN 1 AND 10");
+                    table.HasCheckConstraint(
+                        "CK_RoomType_Capacity",
+                        "\"Capacity\" BETWEEN 1 AND 10");
+
+                    table.HasCheckConstraint(
+                        "CK_RoomType_PricePerNight",
+                        "\"PricePerNight\" > 0");
                 });
 
                 entity.HasKey(x => x.Id);
