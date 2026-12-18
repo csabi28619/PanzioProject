@@ -10,9 +10,8 @@ namespace PanzioProject.DTOs.RoomTypes
 
         [Range(1, 10, ErrorMessage = "A férőhely 1 és 10 között lehet.")]
         public int Capacity { get; set; }
-
         [Range(typeof(decimal), "0.01", "999999999",
-            ErrorMessage = "Az árnak pozitívnak kell lennie.")]
+            ErrorMessage = "Az árnak pozitívnak kell lennie.", ParseLimitsInInvariantCulture = true)]
         public decimal PricePerNight { get; set; }
 
         public string? Description { get; set; }

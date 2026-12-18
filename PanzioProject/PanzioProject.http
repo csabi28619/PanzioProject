@@ -1,6 +1,350 @@
+### PanzioProject.http
+
 @PanzioProject_HostAddress = http://localhost:5014
 
-GET {{PanzioProject_HostAddress}}/weatherforecast/
+###############################################
+# ALAPELLENŐRZÉS
+###############################################
+
+### API állapotának ellenőrzése
+GET {{PanzioProject_HostAddress}}/
+Accept: application/json
+
+
+###############################################
+# ROOM TYPES - SZOBATÍPUSOK
+###############################################
+
+### Összes szobatípus lekérdezése
+GET {{PanzioProject_HostAddress}}/api/RoomType
 Accept: application/json
 
 ###
+
+### Egy szobatípus lekérdezése
+GET {{PanzioProject_HostAddress}}/api/RoomType/1
+Accept: application/json
+
+###
+
+### Új szobatípus létrehozása
+POST {{PanzioProject_HostAddress}}/api/RoomType
+Content-Type: application/json
+
+{
+  "name": "Prémium",
+  "capacity": 2,
+  "pricePerNight": 35000,
+  "description": "Prémium kategóriás szoba."
+}
+
+###
+
+### Szobatípus módosítása
+PUT {{PanzioProject_HostAddress}}/api/RoomType/1
+Content-Type: application/json
+
+{
+  "name": "Egyágyas",
+  "capacity": 1,
+  "pricePerNight": 20000,
+  "description": "Felújított egyágyas szoba."
+}
+
+###
+
+### Szobatípus törlése
+# DELETE {{PanzioProject_HostAddress}}/api/RoomType/4
+
+
+###############################################
+# ROOMS - SZOBAKEZELÉS
+###############################################
+
+### Összes szoba lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Room
+Accept: application/json
+
+###
+
+### Egy szoba lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Room/1
+Accept: application/json
+
+###
+
+### Aktív szobák lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Room/active
+Accept: application/json
+
+###
+
+### Szobák lekérdezése emelet alapján
+GET {{PanzioProject_HostAddress}}/api/Room/by-floor/2
+Accept: application/json
+
+###
+
+### Szobák lekérdezése szobatípus alapján
+GET {{PanzioProject_HostAddress}}/api/Room/by-room-type/1
+Accept: application/json
+
+###
+
+### Új szoba létrehozása
+POST {{PanzioProject_HostAddress}}/api/Room
+Content-Type: application/json
+
+{
+  "number": 401,
+  "floor": 4,
+  "roomTypeId": 1,
+  "isActive": true
+}
+
+###
+
+### Szoba módosítása
+PUT {{PanzioProject_HostAddress}}/api/Room/1
+Content-Type: application/json
+
+{
+  "number": 101,
+  "floor": 1,
+  "roomTypeId": 1,
+  "isActive": true
+}
+
+###
+
+### Szoba törlése
+# DELETE {{PanzioProject_HostAddress}}/api/Room/9
+
+
+###############################################
+# GUESTS - VENDÉGEK
+###############################################
+
+### Összes vendég lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Guest
+Accept: application/json
+
+###
+
+### Egy vendég lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Guest/1
+Accept: application/json
+
+###
+
+### Vendég keresése e-mail-cím alapján
+GET {{PanzioProject_HostAddress}}/api/Guest/by-email/peter@example.com
+Accept: application/json
+
+###
+
+### Vendégek keresése név alapján
+GET {{PanzioProject_HostAddress}}/api/Guest/search?name=Kovács
+Accept: application/json
+
+###
+
+### Új vendég regisztrálása
+POST {{PanzioProject_HostAddress}}/api/Guest
+Content-Type: application/json
+
+{
+  "name": "Teszt Elek",
+  "email": "teszt.elek@example.com",
+  "phone": "+36301234567"
+}
+
+###
+
+### Vendég adatainak módosítása
+PUT {{PanzioProject_HostAddress}}/api/Guest/1
+Content-Type: application/json
+
+{
+  "name": "Kovács Péter",
+  "email": "peter@example.com",
+  "phone": "+36309999999"
+}
+
+###
+
+### Vendég törlése
+# DELETE {{PanzioProject_HostAddress}}/api/Guest/6
+
+
+###############################################
+# BOOKINGS - FOGLALÁSOK
+###############################################
+
+### Összes foglalás lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Booking
+Accept: application/json
+
+###
+
+### Foglalások szűrése dátum alapján
+GET {{PanzioProject_HostAddress}}/api/Booking?from=2026-12-01&to=2027-12-31
+Accept: application/json
+
+###
+
+### Foglalások szűrése állapot alapján
+GET {{PanzioProject_HostAddress}}/api/Booking?status=Megerősített
+Accept: application/json
+
+###
+
+### Foglalások keresése vendég neve alapján
+GET {{PanzioProject_HostAddress}}/api/Booking?guestName=Kovács
+Accept: application/json
+
+###
+
+### Foglalások rendezése ár szerint
+GET {{PanzioProject_HostAddress}}/api/Booking?sortBy=totalPrice&sortDirection=desc
+Accept: application/json
+
+###
+
+### Foglalások lapozása
+GET {{PanzioProject_HostAddress}}/api/Booking?pageNumber=1&pageSize=5
+Accept: application/json
+
+###
+
+### Egy foglalás lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Booking/1
+Accept: application/json
+
+###
+
+### Szabad szobák keresése
+GET {{PanzioProject_HostAddress}}/api/Booking/available-rooms?checkIn=2027-01-10&checkOut=2027-01-15&numberOfGuests=2
+Accept: application/json
+
+###
+
+### Új foglalás létrehozása
+POST {{PanzioProject_HostAddress}}/api/Booking
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 2,
+  "checkIn": "2099-06-10",
+  "checkOut": "2099-06-13",
+  "numberOfGuests": 1
+}
+
+###
+
+### Foglalás módosítása
+PUT {{PanzioProject_HostAddress}}/api/Booking/5
+Content-Type: application/json
+
+{
+  "guestId": 2,
+  "roomId": 4,
+  "checkIn": "2099-07-10",
+  "checkOut": "2099-07-13",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás megerősítése
+PATCH {{PanzioProject_HostAddress}}/api/Booking/6/status
+Content-Type: application/json
+
+{
+  "status": "Megerősített"
+}
+
+###
+
+### Foglalás lemondása
+POST {{PanzioProject_HostAddress}}/api/Booking/6/cancel
+
+###
+
+### Foglalás törlése
+# DELETE {{PanzioProject_HostAddress}}/api/Booking/6
+
+
+###############################################
+# REVIEWS - ÉRTÉKELÉSEK
+###############################################
+
+### Összes értékelés lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Review
+Accept: application/json
+
+###
+
+### Értékelések lekérdezése vendég alapján
+GET {{PanzioProject_HostAddress}}/api/Review?guestId=1
+Accept: application/json
+
+###
+
+### Egy értékelés lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Review/1
+Accept: application/json
+
+###
+
+### Értékelés lekérdezése foglalás alapján
+GET {{PanzioProject_HostAddress}}/api/Review/by-booking/1
+Accept: application/json
+
+###
+
+### Új értékelés létrehozása
+# A 4-es foglalás már kijelentkezett, és még nincs hozzá értékelés.
+POST {{PanzioProject_HostAddress}}/api/Review
+Content-Type: application/json
+
+{
+  "bookingId": 4,
+  "rating": 5,
+  "comment": "Nagyon elégedettek voltunk a szállással!"
+}
+
+
+###############################################
+# REPORTS - KIMUTATÁSOK
+###############################################
+
+### Teljes bevétel lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Reports/total-revenue
+Accept: application/json
+
+###
+
+### Bevétel lekérdezése időszak alapján
+GET {{PanzioProject_HostAddress}}/api/Reports/total-revenue?from=2026-01-01&to=2026-12-31
+Accept: application/json
+
+###
+
+### Foglaltsági kimutatás
+GET {{PanzioProject_HostAddress}}/api/Reports/occupancy?from=2026-12-01&to=2027-01-01
+Accept: application/json
+
+###
+
+### Átlagos értékelés lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Reports/average-rating
+Accept: application/json
+
+###
+
+### Legaktívabb vendégek lekérdezése
+GET {{PanzioProject_HostAddress}}/api/Reports/most-active-guests?limit=5
+Accept: application/json
+```
