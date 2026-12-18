@@ -144,14 +144,14 @@ Az alkalmazás SQLite adatbázist használ, amelynek neve:
 
 Az adatbázis automatikusan létrejön és frissül az alkalmazás első indításakor a meglévő migrációk alapján.
 
-###A projekt összetettebb fejlesztési feladatai
+## A projekt összetettebb fejlesztési feladatai
 
-##1. csapattag:
+### 1. csapattag:
 (Kis Csaba)
 
 Az én feladatom a panzió működéséhez szükséges alapvető funkciók és adatok kialakítása volt. Elkészítettem a szobatípusok, a szobák és a vendégek kezeléséhez szükséges CRUD-okat, vagyis ezek létrehozását, lekérdezését, módosítását és törlését. A fejlesztés során fontos volt az adatok közötti kapcsolatok megfelelő kialakítása, valamint az adatok helyességének ellenőrzése. Számomra a controller-ek és a táblák közötti kapcsolatok sokasága okozott nehezebb feladatot.
 
-##2. csapattag:
+### 2. csapattag:
 (Zsupos Máté)
 
 Az én feladatom a foglalásokhoz kapcsolódó összetettebb üzleti logika megírása. Elkészítettem a foglalások kezelését, valamint a foglalási szabályokat, például annak ellenőrzését, hogy egy szoba az adott időszakban valóban szabad-e, aktív-e, és rendelkezik-e megfelelő kapacitással. Megvalósítottam az ár kiszámítását az éjszakák száma és a szoba ára alapján, továbbá a foglalások státuszkezelését és lemondását. Emellett kialakítottam az értékelések kezelését, a szabad szobák keresését, a foglalások szűrését, rendezését és lapozását. A kimutatások elkészítése is nehezebb feladat volt, amelyek segítségével a rendszer bevételi, foglaltsági és értékelési adatokat tud megjeleníteni.
